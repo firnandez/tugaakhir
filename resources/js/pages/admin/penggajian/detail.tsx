@@ -362,11 +362,10 @@ export default function PenggajianDetail() {
                                 <div className="min-w-0">
                                     <p className="text-xs text-muted-foreground">Status</p>
                                     <Badge
-                                        className={`mt-1 text-xs ${
-                                            p.status_pembayaran === 'lunas'
+                                        className={`mt-1 text-xs ${p.status_pembayaran === 'lunas'
                                                 ? 'bg-green-100 text-green-700 hover:bg-green-100'
                                                 : 'bg-amber-100 text-amber-700 hover:bg-amber-100'
-                                        }`}
+                                            }`}
                                     >
                                         {p.status_pembayaran === 'lunas' ? '✓ Lunas' : 'Belum Lunas'}
                                     </Badge>

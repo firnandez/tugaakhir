@@ -160,8 +160,8 @@ export default function ShiftForm({ shift }: Props) {
                                     {processing
                                         ? 'Menyimpan...'
                                         : isEdit
-                                          ? 'Perbarui Shift'
-                                          : 'Tambah Shift'}
+                                            ? 'Perbarui Shift'
+                                            : 'Tambah Shift'}
                                 </Button>
                                 <Button variant="outline" asChild>
                                     <Link href="/admin/shift">Batal</Link>

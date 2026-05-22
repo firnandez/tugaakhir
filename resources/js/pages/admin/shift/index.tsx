@@ -60,9 +60,9 @@ function ShiftFormDialog({
     const isEdit = !!shift;
 
     const { data, setData, post, put, processing, errors, reset } = useForm({
-        nama_shift:      shift?.nama_shift ?? '',
-        jam_masuk:       shift?.jam_masuk?.slice(0, 5) ?? '',
-        jam_pulang:      shift?.jam_pulang?.slice(0, 5) ?? '',
+        nama_shift: shift?.nama_shift ?? '',
+        jam_masuk: shift?.jam_masuk?.slice(0, 5) ?? '',
+        jam_pulang: shift?.jam_pulang?.slice(0, 5) ?? '',
         toleransi_menit: shift?.toleransi_menit?.toString() ?? '15',
     });
 
@@ -176,9 +176,9 @@ function ShiftFormDialog({
 export default function ShiftIndex() {
     const { shift, filters } = usePage<Props>().props;
 
-    const [search, setSearch]         = useState(filters?.search || '');
+    const [search, setSearch] = useState(filters?.search || '');
     const [openCreate, setOpenCreate] = useState(false);
-    const [editingItem, setEditingItem]   = useState<Shift | null>(null);
+    const [editingItem, setEditingItem] = useState<Shift | null>(null);
     const [deletingItem, setDeletingItem] = useState<Shift | null>(null);
 
     const handleSearch = (e: React.FormEvent) => {

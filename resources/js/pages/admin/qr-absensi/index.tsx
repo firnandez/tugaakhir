@@ -64,19 +64,19 @@ function QrCard({
                                 qr.is_used
                                     ? 'secondary'
                                     : qr.is_expired
-                                      ? 'destructive'
-                                      : qr.is_valid
-                                        ? 'default'
-                                        : 'destructive'
+                                        ? 'destructive'
+                                        : qr.is_valid
+                                            ? 'default'
+                                            : 'destructive'
                             }
                         >
                             {qr.is_used
                                 ? 'Sudah Digunakan'
                                 : qr.is_expired
-                                  ? 'Kedaluwarsa'
-                                  : qr.is_valid
-                                    ? 'Aktif'
-                                    : 'Tidak Valid'}
+                                    ? 'Kedaluwarsa'
+                                    : qr.is_valid
+                                        ? 'Aktif'
+                                        : 'Tidak Valid'}
                         </Badge>
                     )}
                 </div>

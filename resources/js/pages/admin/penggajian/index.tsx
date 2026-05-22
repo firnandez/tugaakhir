@@ -111,7 +111,6 @@ export default function PenggajianIndex() {
             <Head title="Penggajian" />
 
             <div className="space-y-4 pb-6 sm:space-y-6">
-
                 {/* Header */}
                 <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
                     <div>
@@ -213,8 +212,10 @@ export default function PenggajianIndex() {
                                     <s.icon className={`h-4 w-4 sm:h-5 sm:w-5 ${s.color}`} />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[11px] text-muted-foreground leading-tight">{s.label}</p>
-                                    <p className={`font-bold leading-tight ${s.color} ${s.smallText ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}>
+                                    <p className="text-[11px] leading-tight text-muted-foreground">{s.label}</p>
+                                    <p
+                                        className={`leading-tight font-bold ${s.color} ${s.smallText ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}
+                                    >
                                         {s.value}
                                     </p>
                                 </div>
@@ -237,7 +238,7 @@ export default function PenggajianIndex() {
                                 <div className="flex flex-col items-center py-16 text-muted-foreground">
                                     <FileText className="mb-3 h-10 w-10 opacity-25" />
                                     <p className="font-medium">Belum ada data penggajian</p>
-                                    <p className="text-sm text-center px-4">
+                                    <p className="px-4 text-center text-sm">
                                         {sudahDigenerate
                                             ? 'Data tidak ditemukan.'
                                             : 'Klik "Generate Penggajian" untuk membuat data bulan ini.'}
@@ -251,11 +252,11 @@ export default function PenggajianIndex() {
                                             const totalPotongan =
                                                 (Number(p.potongan_cuti) || 0) + (Number(p.potongan_lainnya) || 0);
                                             return (
-                                                <div key={p.id_penggajian} className="px-4 py-3 space-y-2">
+                                                <div key={p.id_penggajian} className="space-y-2 px-4 py-3">
                                                     {/* Baris atas: nama + badge */}
                                                     <div className="flex items-start justify-between gap-2">
                                                         <div className="min-w-0">
-                                                            <p className="text-sm font-semibold truncate">{p.nama}</p>
+                                                            <p className="truncate text-sm font-semibold">{p.nama}</p>
                                                             <p className="font-mono text-[11px] text-muted-foreground">
                                                                 {p.nik}
                                                             </p>
@@ -288,11 +289,11 @@ export default function PenggajianIndex() {
                                                                 </p>
                                                             )}
                                                         </div>
-                                                        <div className="flex items-center gap-1 shrink-0">
+                                                        <div className="flex shrink-0 items-center gap-1">
                                                             <Button
                                                                 variant="outline"
                                                                 size="sm"
-                                                                className="h-7 text-xs px-2"
+                                                                className="h-7 px-2 text-xs"
                                                                 onClick={() =>
                                                                     handleUpdateStatus(
                                                                         p.id_penggajian,
@@ -344,7 +345,9 @@ export default function PenggajianIndex() {
                                                                         </DialogDescription>
                                                                         <DialogFooter className="gap-2">
                                                                             <DialogClose asChild>
-                                                                                <Button variant="secondary">Batal</Button>
+                                                                                <Button variant="secondary">
+                                                                                    Batal
+                                                                                </Button>
                                                                             </DialogClose>
                                                                             <Button
                                                                                 variant="destructive"
@@ -364,7 +367,7 @@ export default function PenggajianIndex() {
                                     </div>
 
                                     {/* ── Desktop view: tabel normal ── */}
-                                    <div className="hidden lg:block overflow-x-auto">
+                                    <div className="hidden overflow-x-auto lg:block">
                                         <Table>
                                             <TableHeader>
                                                 <TableRow className="bg-muted/50">
@@ -383,10 +386,7 @@ export default function PenggajianIndex() {
                                                         (Number(p.potongan_cuti) || 0) +
                                                         (Number(p.potongan_lainnya) || 0);
                                                     return (
-                                                        <TableRow
-                                                            key={p.id_penggajian}
-                                                            className="hover:bg-muted/30"
-                                                        >
+                                                        <TableRow key={p.id_penggajian} className="hover:bg-muted/30">
                                                             <TableCell className="py-4">
                                                                 <p className="text-sm font-semibold">{p.nama}</p>
                                                                 <p className="font-mono text-[11px] text-muted-foreground">
@@ -403,7 +403,9 @@ export default function PenggajianIndex() {
                                                                         -{formatRupiah(totalPotongan)}
                                                                     </span>
                                                                 ) : (
-                                                                    <span className="text-sm text-muted-foreground">–</span>
+                                                                    <span className="text-sm text-muted-foreground">
+                                                                        –
+                                                                    </span>
                                                                 )}
                                                             </TableCell>
                                                             <TableCell className="py-4 text-right font-mono text-sm font-semibold text-emerald-600">

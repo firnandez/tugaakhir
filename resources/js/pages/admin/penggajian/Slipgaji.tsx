@@ -63,8 +63,10 @@ const miniPdfStyles = StyleSheet.create({
     row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 5 },
     label: { fontSize: 10, color: '#6b7280' },
     value: { fontSize: 10, fontFamily: 'Helvetica-Bold', color: '#111827' },
-    totalRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10,
-        backgroundColor: '#ecfdf5', padding: 10, borderRadius: 4 },
+    totalRow: {
+        flexDirection: 'row', justifyContent: 'space-between', marginTop: 10,
+        backgroundColor: '#ecfdf5', padding: 10, borderRadius: 4
+    },
     totalLabel: { fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#065f46' },
     totalValue: { fontSize: 12, fontFamily: 'Helvetica-Bold', color: '#059669' },
     deductValue: { fontSize: 10, fontFamily: 'Helvetica-Bold', color: '#dc2626' },
@@ -199,11 +201,10 @@ function SlipDetailModal({ slip, karyawan, onClose }: {
                     </div>
 
                     {/* Status */}
-                    <div className={`flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm ${
-                        slip.status_pembayaran === 'lunas'
+                    <div className={`flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm ${slip.status_pembayaran === 'lunas'
                             ? 'bg-green-50 text-green-700 dark:bg-green-950/20'
                             : 'bg-amber-50 text-amber-700 dark:bg-amber-950/20'
-                    }`}>
+                        }`}>
                         {slip.status_pembayaran === 'lunas'
                             ? <><CheckCircle2 className="h-4 w-4" /> Sudah dibayar {formatTanggal(slip.tanggal_pembayaran)}</>
                             : <><Clock className="h-4 w-4" /> Belum dibayar</>
@@ -217,7 +218,7 @@ function SlipDetailModal({ slip, karyawan, onClose }: {
 
 export default function SlipGaji() {
     const { slipList, karyawan, filterTahun } = usePage<Props>().props;
-    const [tahun, setTahun]       = useState(filterTahun.toString());
+    const [tahun, setTahun] = useState(filterTahun.toString());
     const [viewSlip, setViewSlip] = useState<SlipItem | null>(null);
 
     const currentYear = new Date().getFullYear();

@@ -138,8 +138,8 @@ export default function JabatanForm({ jabatan }: Props) {
                                     {processing
                                         ? 'Menyimpan...'
                                         : isEdit
-                                          ? 'Perbarui Jabatan'
-                                          : 'Tambah Jabatan'}
+                                            ? 'Perbarui Jabatan'
+                                            : 'Tambah Jabatan'}
                                 </Button>
                                 <Button variant="outline" asChild>
                                     <Link href="/admin/jabatan">Batal</Link>

@@ -24,11 +24,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function Dashboard() {
     const props = usePage<PageProps>().props
 
-    const stats            = props.stats
-    const aktivitas        = props.aktivitas ?? []
-    const presensiHariIni  = props.presensiHariIni ?? []
-    const distribusi       = props.distribusiPresensi
-    const trenPenggajian   = props.trenPenggajian ?? []
+    const stats = props.stats
+    const aktivitas = props.aktivitas ?? []
+    const presensiHariIni = props.presensiHariIni ?? []
+    const distribusi = props.distribusiPresensi
+    const trenPenggajian = props.trenPenggajian ?? []
 
     if (!stats) {
         return (

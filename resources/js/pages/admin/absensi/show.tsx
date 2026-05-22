@@ -322,16 +322,14 @@ export default function AbsensiShow() {
                         <Card>
                             <CardContent className="flex items-center gap-4 pt-5">
                                 <div
-                                    className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${
-                                        a.keterlambatan > 0
+                                    className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${a.keterlambatan > 0
                                             ? 'bg-red-50 dark:bg-red-950/30'
                                             : 'bg-green-50 dark:bg-green-950/30'
-                                    }`}
+                                        }`}
                                 >
                                     <Clock
-                                        className={`h-5 w-5 ${
-                                            a.keterlambatan > 0 ? 'text-red-500' : 'text-green-500'
-                                        }`}
+                                        className={`h-5 w-5 ${a.keterlambatan > 0 ? 'text-red-500' : 'text-green-500'
+                                            }`}
                                     />
                                 </div>
                                 <div>

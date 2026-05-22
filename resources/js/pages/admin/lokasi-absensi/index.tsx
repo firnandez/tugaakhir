@@ -347,7 +347,6 @@ export default function LokasiAbsensiIndex() {
             <Head title="Lokasi Absensi" />
 
             <div className="space-y-4 pb-6 sm:space-y-6">
-
                 {/* Header */}
                 <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
                     <div>
@@ -382,7 +381,7 @@ export default function LokasiAbsensiIndex() {
                         },
                     ].map((s) => (
                         <Card key={s.label}>
-                            <CardContent className="px-3 pb-3 pt-4 text-center sm:pt-6">
+                            <CardContent className="px-3 pt-4 pb-3 text-center sm:pt-6">
                                 <p className={`text-2xl font-bold sm:text-3xl ${s.cls}`}>{s.val}</p>
                                 <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.label}</p>
                             </CardContent>
@@ -392,7 +391,6 @@ export default function LokasiAbsensiIndex() {
 
                 {/* Split layout — stacked di mobile, side-by-side di lg */}
                 <div className="flex flex-col gap-4 px-4 lg:grid lg:grid-cols-5">
-
                     {/* ── List panel ── */}
                     <Card className="lg:col-span-2">
                         <CardHeader className="pb-3">

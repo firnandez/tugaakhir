@@ -50,8 +50,18 @@ interface Props {
 
 const BULAN_NAMES = [
     '',
-    'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-    'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
 ];
 
 const formatRupiah = (val: number | string) =>
@@ -104,7 +114,9 @@ function SlipPDF({ slip, karyawan }: { slip: SlipItem; karyawan: KaryawanInfo })
         <Document>
             <Page size="A5" style={pdfStyles.page}>
                 <Text style={pdfStyles.title}>SLIP GAJI</Text>
-                <Text style={pdfStyles.sub}>Periode: {BULAN_NAMES[slip.bulan]} {slip.tahun}</Text>
+                <Text style={pdfStyles.sub}>
+                    Periode: {BULAN_NAMES[slip.bulan]} {slip.tahun}
+                </Text>
                 <View style={pdfStyles.divider} />
                 <View style={pdfStyles.row}>
                     <Text style={pdfStyles.label}>Nama</Text>
@@ -216,14 +228,14 @@ function SlipDetailModal({
 
                     {/* Komponen gaji */}
                     <div className="space-y-1.5">
-                        <div className="flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2.5 dark:bg-emerald-950/20 sm:px-4">
+                        <div className="flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2.5 sm:px-4 dark:bg-emerald-950/20">
                             <p className="text-sm font-medium">Gaji Pokok</p>
                             <p className="font-mono text-sm font-semibold text-emerald-700">
                                 +{formatRupiah(slip.gaji_pokok)}
                             </p>
                         </div>
                         {potonganLainnya > 0 && (
-                            <div className="flex items-center justify-between rounded-lg bg-red-50 px-3 py-2.5 dark:bg-red-950/20 sm:px-4">
+                            <div className="flex items-center justify-between rounded-lg bg-red-50 px-3 py-2.5 sm:px-4 dark:bg-red-950/20">
                                 <p className="text-sm text-destructive">Potongan Alpha</p>
                                 <p className="font-mono text-sm font-semibold text-destructive">
                                     -{formatRupiah(potonganLainnya)}
@@ -231,7 +243,7 @@ function SlipDetailModal({
                             </div>
                         )}
                         {potonganCuti > 0 && (
-                            <div className="flex items-center justify-between rounded-lg bg-red-50 px-3 py-2.5 dark:bg-red-950/20 sm:px-4">
+                            <div className="flex items-center justify-between rounded-lg bg-red-50 px-3 py-2.5 sm:px-4 dark:bg-red-950/20">
                                 <p className="text-sm text-destructive">Potongan Cuti</p>
                                 <p className="font-mono text-sm font-semibold text-destructive">
                                     -{formatRupiah(potonganCuti)}
@@ -282,7 +294,9 @@ function SlipDetailModal({
                             )}
                         </PDFDownloadLink>
                         <DialogClose asChild>
-                            <Button variant="secondary" className="flex-1">Tutup</Button>
+                            <Button variant="secondary" className="flex-1">
+                                Tutup
+                            </Button>
                         </DialogClose>
                     </div>
                 </div>
@@ -314,7 +328,6 @@ export default function SlipGaji() {
             <Head title="Slip Gaji" />
 
             <div className="space-y-4 pb-6 sm:space-y-6">
-
                 {/* ── Header ── */}
                 <div className="px-4 pt-4">
                     <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Slip Gaji</h1>
@@ -392,7 +405,9 @@ export default function SlipGaji() {
                                 </div>
                                 <div className="min-w-0">
                                     <p className="text-[11px] text-muted-foreground">{s.label}</p>
-                                    <p className={`font-bold leading-tight ${s.color} ${s.small ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}>
+                                    <p
+                                        className={`leading-tight font-bold ${s.color} ${s.small ? 'text-sm sm:text-base' : 'text-base sm:text-lg'}`}
+                                    >
                                         {s.value}
                                     </p>
                                 </div>
@@ -433,7 +448,7 @@ export default function SlipGaji() {
                                                         <p className="text-sm font-semibold">
                                                             {BULAN_NAMES[slip.bulan]} {slip.tahun}
                                                         </p>
-                                                        <p className="font-mono text-xs text-emerald-600 font-semibold">
+                                                        <p className="font-mono text-xs font-semibold text-emerald-600">
                                                             {formatRupiah(slip.total_gaji)}
                                                         </p>
                                                         {totalPotongan > 0 && (
@@ -450,7 +465,9 @@ export default function SlipGaji() {
                                                                     : 'bg-amber-100 text-amber-700 hover:bg-amber-100'
                                                             }
                                                         >
-                                                            {slip.status_pembayaran === 'lunas' ? 'Lunas' : 'Belum Lunas'}
+                                                            {slip.status_pembayaran === 'lunas'
+                                                                ? 'Lunas'
+                                                                : 'Belum Lunas'}
                                                         </Badge>
                                                         <Button
                                                             variant="ghost"
@@ -486,7 +503,10 @@ export default function SlipGaji() {
                                                     const totalPotongan =
                                                         Number(slip.potongan_cuti) + Number(slip.potongan_lainnya);
                                                     return (
-                                                        <TableRow key={slip.id_penggajian} className="hover:bg-muted/30">
+                                                        <TableRow
+                                                            key={slip.id_penggajian}
+                                                            className="hover:bg-muted/30"
+                                                        >
                                                             <TableCell className="py-4">
                                                                 <p className="text-sm font-semibold">
                                                                     {BULAN_NAMES[slip.bulan]} {slip.tahun}
@@ -501,7 +521,9 @@ export default function SlipGaji() {
                                                                         -{formatRupiah(totalPotongan)}
                                                                     </span>
                                                                 ) : (
-                                                                    <span className="text-sm text-muted-foreground">–</span>
+                                                                    <span className="text-sm text-muted-foreground">
+                                                                        –
+                                                                    </span>
                                                                 )}
                                                             </TableCell>
                                                             <TableCell className="py-4 text-right font-mono text-sm font-semibold text-emerald-600">
@@ -515,7 +537,9 @@ export default function SlipGaji() {
                                                                             : 'bg-amber-100 text-amber-700 hover:bg-amber-100'
                                                                     }
                                                                 >
-                                                                    {slip.status_pembayaran === 'lunas' ? 'Lunas' : 'Belum Lunas'}
+                                                                    {slip.status_pembayaran === 'lunas'
+                                                                        ? 'Lunas'
+                                                                        : 'Belum Lunas'}
                                                                 </Badge>
                                                             </TableCell>
                                                             <TableCell className="py-4 text-sm text-muted-foreground">

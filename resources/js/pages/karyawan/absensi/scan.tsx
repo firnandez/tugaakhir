@@ -56,7 +56,8 @@ function LiveClock() {
 }
 
 export default function KaryawanAbsensiScan() {
-    const { absensiHariIni, sudahMasuk, sudahPulang, izinDisetujui, isAlpha, adaPengajuanPending, pengajuanHariIni } = usePage<Props>().props;
+    const { absensiHariIni, sudahMasuk, sudahPulang, izinDisetujui, isAlpha, adaPengajuanPending, pengajuanHariIni } =
+        usePage<Props>().props;
 
     const [scanning, setScanning] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -77,13 +78,8 @@ export default function KaryawanAbsensiScan() {
     const scannerRef = useRef<Html5QrcodeScanner | null>(null);
     const scannerDivId = 'qr-scanner-container';
 
-    const tipeAbsensi = (izinDisetujui || isAlpha || adaPengajuanPending)
-        ? null
-        : !sudahMasuk
-            ? 'masuk'
-            : !sudahPulang
-                ? 'pulang'
-                : null;
+    const tipeAbsensi =
+        izinDisetujui || isAlpha || adaPengajuanPending ? null : !sudahMasuk ? 'masuk' : !sudahPulang ? 'pulang' : null;
 
     const progressPercent = sudahMasuk && sudahPulang ? 100 : sudahMasuk ? 50 : 0;
 
@@ -108,11 +104,11 @@ export default function KaryawanAbsensiScan() {
                 setScanning(false);
                 await processAbsensi(decodedText);
             },
-            () => { },
+            () => {},
         );
         scannerRef.current = scanner;
         return () => {
-            scanner.clear().catch(() => { });
+            scanner.clear().catch(() => {});
         };
     }, [scanning]);
 
@@ -386,7 +382,6 @@ export default function KaryawanAbsensiScan() {
             `}</style>
 
             <div className="absensi-root mx-auto max-w-md space-y-4 px-1 pt-6 pb-8">
-
                 {/* ── HERO: Jam & Tanggal ── */}
                 <div className="hero-card slide-up p-6">
                     <div style={{ position: 'relative', zIndex: 1 }}>
@@ -403,7 +398,15 @@ export default function KaryawanAbsensiScan() {
 
                         <div style={{ marginTop: '24px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                                <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                                <span
+                                    style={{
+                                        color: 'rgba(255,255,255,0.5)',
+                                        fontSize: '0.72rem',
+                                        fontWeight: 600,
+                                        letterSpacing: '0.06em',
+                                        textTransform: 'uppercase',
+                                    }}
+                                >
                                     Progress Absensi
                                 </span>
                                 <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.72rem', fontWeight: 600 }}>
@@ -423,24 +426,66 @@ export default function KaryawanAbsensiScan() {
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '10px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <div className="status-dot" style={{ background: sudahMasuk ? '#4ade80' : isAlpha ? '#f87171' : 'rgba(255,255,255,0.25)' }} />
-                                    <span style={{ color: sudahMasuk ? '#4ade80' : isAlpha ? '#f87171' : 'rgba(255,255,255,0.4)', fontSize: '0.78rem', fontWeight: 500 }}>
+                                    <div
+                                        className="status-dot"
+                                        style={{
+                                            background: sudahMasuk
+                                                ? '#4ade80'
+                                                : isAlpha
+                                                  ? '#f87171'
+                                                  : 'rgba(255,255,255,0.25)',
+                                        }}
+                                    />
+                                    <span
+                                        style={{
+                                            color: sudahMasuk
+                                                ? '#4ade80'
+                                                : isAlpha
+                                                  ? '#f87171'
+                                                  : 'rgba(255,255,255,0.4)',
+                                            fontSize: '0.78rem',
+                                            fontWeight: 500,
+                                        }}
+                                    >
                                         {isAlpha ? 'Alpha' : sudahMasuk ? absensiHariIni?.jam_masuk : 'Belum Masuk'}
                                     </span>
                                 </div>
                                 {!isAlpha && (
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                        <span style={{ color: sudahPulang ? '#4ade80' : 'rgba(255,255,255,0.4)', fontSize: '0.78rem', fontWeight: 500 }}>
+                                        <span
+                                            style={{
+                                                color: sudahPulang ? '#4ade80' : 'rgba(255,255,255,0.4)',
+                                                fontSize: '0.78rem',
+                                                fontWeight: 500,
+                                            }}
+                                        >
                                             {sudahPulang ? absensiHariIni?.jam_pulang : 'Belum Pulang'}
                                         </span>
-                                        <div className="status-dot" style={{ background: sudahPulang ? '#4ade80' : 'rgba(255,255,255,0.25)', marginRight: 0 }} />
+                                        <div
+                                            className="status-dot"
+                                            style={{
+                                                background: sudahPulang ? '#4ade80' : 'rgba(255,255,255,0.25)',
+                                                marginRight: 0,
+                                            }}
+                                        />
                                     </div>
                                 )}
                             </div>
                         </div>
 
                         {absensiHariIni?.keterlambatan && absensiHariIni.keterlambatan > 0 ? (
-                            <div style={{ marginTop: '14px', background: 'rgba(239,68,68,0.2)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '10px', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div
+                                style={{
+                                    marginTop: '14px',
+                                    background: 'rgba(239,68,68,0.2)',
+                                    border: '1px solid rgba(239,68,68,0.3)',
+                                    borderRadius: '10px',
+                                    padding: '10px 14px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                }}
+                            >
                                 <Clock size={14} style={{ color: '#fca5a5' }} />
                                 <span style={{ color: '#fca5a5', fontSize: '0.8rem', fontWeight: 500 }}>
                                     Terlambat {absensiHariIni.keterlambatan} menit hari ini
@@ -454,18 +499,49 @@ export default function KaryawanAbsensiScan() {
                 {result && (
                     <div className={`slide-up ${result.success ? 'result-card-success' : 'result-card-error'}`}>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: result.success ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                                {result.success
-                                    ? <CheckCircle size={20} style={{ color: '#16a34a' }} />
-                                    : <XCircle size={20} style={{ color: '#dc2626' }} />}
+                            <div
+                                style={{
+                                    width: '40px',
+                                    height: '40px',
+                                    borderRadius: '50%',
+                                    background: result.success ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0,
+                                }}
+                            >
+                                {result.success ? (
+                                    <CheckCircle size={20} style={{ color: '#16a34a' }} />
+                                ) : (
+                                    <XCircle size={20} style={{ color: '#dc2626' }} />
+                                )}
                             </div>
                             <div>
-                                <p style={{ fontWeight: 600, fontSize: '0.95rem', color: result.success ? '#15803d' : '#b91c1c', margin: 0 }}>
+                                <p
+                                    style={{
+                                        fontWeight: 600,
+                                        fontSize: '0.95rem',
+                                        color: result.success ? '#15803d' : '#b91c1c',
+                                        margin: 0,
+                                    }}
+                                >
                                     {result.message}
                                 </p>
                                 {result.success && result.jam && (
-                                    <p style={{ marginTop: '4px', fontSize: '0.82rem', color: '#16a34a', opacity: 0.8 }}>
-                                        Tercatat pukul <span className="mono" style={{ fontWeight: 600 }}>{result.jam}</span> WIB
+                                    <p
+                                        style={{
+                                            marginTop: '4px',
+                                            fontSize: '0.82rem',
+                                            color: '#16a34a',
+                                            opacity: 0.8,
+                                        }}
+                                    >
+                                        Tercatat pukul{' '}
+                                        <span className="mono" style={{ fontWeight: 600 }}>
+                                            {result.jam}
+                                        </span>{' '}
+                                        WIB
                                     </p>
                                 )}
                             </div>
@@ -476,16 +552,31 @@ export default function KaryawanAbsensiScan() {
                 {/* ── LOADING ── */}
                 {loading && (
                     <div className="loading-card slide-up">
-                        <Loader2 size={32} style={{ color: '#3b82f6', margin: '0 auto 12px', display: 'block' }} className="animate-spin" />
-                        <p style={{ fontWeight: 600, fontSize: '0.95rem', margin: '0 0 4px', color: '#111827' }}>Memproses Absensi</p>
-                        <p style={{ fontSize: '0.82rem', color: '#6b7280', margin: 0 }}>Mohon tunggu, sedang mengambil lokasi...</p>
+                        <Loader2
+                            size={32}
+                            style={{ color: '#3b82f6', margin: '0 auto 12px', display: 'block' }}
+                            className="animate-spin"
+                        />
+                        <p style={{ fontWeight: 600, fontSize: '0.95rem', margin: '0 0 4px', color: '#111827' }}>
+                            Memproses Absensi
+                        </p>
+                        <p style={{ fontSize: '0.82rem', color: '#6b7280', margin: 0 }}>
+                            Mohon tunggu, sedang mengambil lokasi...
+                        </p>
                     </div>
                 )}
 
                 {/* ── SCAN SECTION ── */}
                 {tipeAbsensi && !loading && (
                     <div className="glass-card slide-up p-5">
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                        <div
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                marginBottom: '16px',
+                            }}
+                        >
                             <div>
                                 <div className="step-chip" style={{ marginBottom: '6px' }}>
                                     <ScanLine size={10} />
@@ -495,20 +586,49 @@ export default function KaryawanAbsensiScan() {
                                     Absensi {tipeAbsensi === 'masuk' ? 'Masuk' : 'Pulang'}
                                 </h2>
                             </div>
-                            <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: tipeAbsensi === 'masuk' ? 'rgba(59,130,246,0.1)' : 'rgba(168,85,247,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <div
+                                style={{
+                                    width: '44px',
+                                    height: '44px',
+                                    borderRadius: '12px',
+                                    background:
+                                        tipeAbsensi === 'masuk' ? 'rgba(59,130,246,0.1)' : 'rgba(168,85,247,0.1)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                }}
+                            >
                                 <Clock size={20} style={{ color: tipeAbsensi === 'masuk' ? '#3b82f6' : '#a855f7' }} />
                             </div>
                         </div>
 
                         {scanning ? (
                             <div style={{ marginBottom: '4px' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '10px', background: 'rgba(59,130,246,0.08)', borderRadius: '10px', padding: '8px 14px' }}>
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '6px',
+                                        marginBottom: '10px',
+                                        background: 'rgba(59,130,246,0.08)',
+                                        borderRadius: '10px',
+                                        padding: '8px 14px',
+                                    }}
+                                >
                                     <Camera size={14} style={{ color: '#3b82f6', flexShrink: 0 }} />
                                     <p style={{ fontSize: '0.8rem', color: '#2563eb', fontWeight: 500, margin: 0 }}>
                                         Arahkan kamera ke QR Code absensi
                                     </p>
                                 </div>
-                                <div style={{ borderRadius: '14px', border: '2px solid #e5e7eb', overflow: 'hidden', background: '#f8fafc' }}>
+                                <div
+                                    style={{
+                                        borderRadius: '14px',
+                                        border: '2px solid #e5e7eb',
+                                        overflow: 'hidden',
+                                        background: '#f8fafc',
+                                    }}
+                                >
                                     <div id={scannerDivId} style={{ width: '100%' }} />
                                 </div>
                             </div>
@@ -518,7 +638,9 @@ export default function KaryawanAbsensiScan() {
                                     <Camera size={20} />
                                     Buka Kamera & Scan QR
                                 </button>
-                                <div className="divider-text" style={{ margin: '16px 0' }}>atau</div>
+                                <div className="divider-text" style={{ margin: '16px 0' }}>
+                                    atau
+                                </div>
                                 <button className="scan-btn-secondary" onClick={() => handleDownloadQr(tipeAbsensi)}>
                                     <Download size={16} />
                                     Download QR {tipeAbsensi === 'masuk' ? 'Masuk' : 'Pulang'}
@@ -531,7 +653,18 @@ export default function KaryawanAbsensiScan() {
                 {/* ── ALPHA ── */}
                 {isAlpha && !loading && (
                     <div className="alpha-card slide-up">
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(239,68,68,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+                        <div
+                            style={{
+                                width: '60px',
+                                height: '60px',
+                                borderRadius: '50%',
+                                background: 'rgba(239,68,68,0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                            }}
+                        >
                             <XCircle size={30} style={{ color: '#dc2626' }} />
                         </div>
                         <p style={{ fontWeight: 700, fontSize: '1.05rem', color: '#b91c1c', margin: '0 0 6px' }}>
@@ -555,7 +688,18 @@ export default function KaryawanAbsensiScan() {
                             textAlign: 'center',
                         }}
                     >
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(245,158,11,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+                        <div
+                            style={{
+                                width: '60px',
+                                height: '60px',
+                                borderRadius: '50%',
+                                background: 'rgba(245,158,11,0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                            }}
+                        >
                             <Clock size={30} style={{ color: '#d97706' }} />
                         </div>
                         <p style={{ fontWeight: 700, fontSize: '1.05rem', color: '#92400e', margin: '0 0 6px' }}>
@@ -570,7 +714,19 @@ export default function KaryawanAbsensiScan() {
                 {/* ── IZIN DISETUJUI ── */}
                 {izinDisetujui && !loading && (
                     <div className="done-card slide-up">
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(34,197,94,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }} className="pulse-icon">
+                        <div
+                            style={{
+                                width: '60px',
+                                height: '60px',
+                                borderRadius: '50%',
+                                background: 'rgba(34,197,94,0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                            }}
+                            className="pulse-icon"
+                        >
                             <CheckCircle size={30} style={{ color: '#16a34a' }} />
                         </div>
                         <p style={{ fontWeight: 700, fontSize: '1.05rem', color: '#15803d', margin: '0 0 6px' }}>
@@ -585,16 +741,34 @@ export default function KaryawanAbsensiScan() {
                 {/* ── SELESAI ABSENSI NORMAL ── */}
                 {!tipeAbsensi && !loading && !isAlpha && !izinDisetujui && (
                     <div className="done-card slide-up">
-                        <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(34,197,94,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }} className="pulse-icon">
+                        <div
+                            style={{
+                                width: '60px',
+                                height: '60px',
+                                borderRadius: '50%',
+                                background: 'rgba(34,197,94,0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                            }}
+                            className="pulse-icon"
+                        >
                             <CheckCircle size={30} style={{ color: '#16a34a' }} />
                         </div>
                         <p style={{ fontWeight: 700, fontSize: '1.05rem', color: '#15803d', margin: '0 0 6px' }}>
                             Absensi Hari Ini Selesai
                         </p>
                         <p style={{ fontSize: '0.83rem', color: '#16a34a', opacity: 0.75, margin: 0 }}>
-                            Masuk <span className="mono" style={{ fontWeight: 600 }}>{absensiHariIni?.jam_masuk}</span>
+                            Masuk{' '}
+                            <span className="mono" style={{ fontWeight: 600 }}>
+                                {absensiHariIni?.jam_masuk}
+                            </span>
                             {' · '}
-                            Pulang <span className="mono" style={{ fontWeight: 600 }}>{absensiHariIni?.jam_pulang}</span>
+                            Pulang{' '}
+                            <span className="mono" style={{ fontWeight: 600 }}>
+                                {absensiHariIni?.jam_pulang}
+                            </span>
                         </p>
                     </div>
                 )}
@@ -619,7 +793,9 @@ export default function KaryawanAbsensiScan() {
                                     borderRadius: '14px',
                                     border: `1.5px solid ${pengajuanHariIni.statusIzin === 'disetujui' ? '#bbf7d0' : '#e5e7eb'}`,
                                     background: pengajuanHariIni.statusIzin === 'disetujui' ? '#f0fdf4' : '#f9fafb',
-                                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
                                 }}
                             >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -635,11 +811,16 @@ export default function KaryawanAbsensiScan() {
                                         </p>
                                     </div>
                                 </div>
-                                <span style={{
-                                    fontSize: '0.75rem', fontWeight: 700, borderRadius: '99px', padding: '4px 10px',
-                                    background: pengajuanHariIni.statusIzin === 'disetujui' ? '#dcfce7' : '#f3f4f6',
-                                    color: pengajuanHariIni.statusIzin === 'disetujui' ? '#16a34a' : '#6b7280',
-                                }}>
+                                <span
+                                    style={{
+                                        fontSize: '0.75rem',
+                                        fontWeight: 700,
+                                        borderRadius: '99px',
+                                        padding: '4px 10px',
+                                        background: pengajuanHariIni.statusIzin === 'disetujui' ? '#dcfce7' : '#f3f4f6',
+                                        color: pengajuanHariIni.statusIzin === 'disetujui' ? '#16a34a' : '#6b7280',
+                                    }}
+                                >
                                     {pengajuanHariIni.statusIzin === 'disetujui' ? 'Disetujui' : 'Pending'}
                                 </span>
                             </div>
@@ -658,54 +839,121 @@ export default function KaryawanAbsensiScan() {
                 {/* ── MODAL IZIN ── */}
                 {showIzinModal && (
                     <div
-                        style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+                        style={{
+                            position: 'fixed',
+                            inset: 0,
+                            zIndex: 50,
+                            background: 'rgba(0,0,0,0.5)',
+                            display: 'flex',
+                            alignItems: 'flex-end',
+                            justifyContent: 'center',
+                        }}
                         onClick={() => setShowIzinModal(false)}
                     >
                         <div
                             className="glass-card slide-up"
-                            style={{ width: '100%', maxWidth: '480px', padding: '24px', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}
-                            onClick={e => e.stopPropagation()}
+                            style={{
+                                width: '100%',
+                                maxWidth: '480px',
+                                padding: '24px',
+                                borderBottomLeftRadius: 0,
+                                borderBottomRightRadius: 0,
+                            }}
+                            onClick={(e) => e.stopPropagation()}
                         >
                             <h3 style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '20px' }}>
                                 Ajukan Izin / Sakit
                             </h3>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                                 <div>
-                                    <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '6px' }}>Tanggal</label>
+                                    <label
+                                        style={{
+                                            fontSize: '0.82rem',
+                                            fontWeight: 600,
+                                            color: '#374151',
+                                            display: 'block',
+                                            marginBottom: '6px',
+                                        }}
+                                    >
+                                        Tanggal
+                                    </label>
                                     <input
                                         type="date"
                                         value={izinForm.tanggal}
                                         min={new Date().toISOString().split('T')[0]}
-                                        onChange={e => setIzinForm(f => ({ ...f, tanggal: e.target.value }))}
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1.5px solid #e5e7eb', fontSize: '0.9rem', fontFamily: 'Sora, sans-serif' }}
+                                        onChange={(e) => setIzinForm((f) => ({ ...f, tanggal: e.target.value }))}
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 14px',
+                                            borderRadius: '10px',
+                                            border: '1.5px solid #e5e7eb',
+                                            fontSize: '0.9rem',
+                                            fontFamily: 'Sora, sans-serif',
+                                        }}
                                     />
                                 </div>
                                 <div>
-                                    <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '6px' }}>Jenis</label>
+                                    <label
+                                        style={{
+                                            fontSize: '0.82rem',
+                                            fontWeight: 600,
+                                            color: '#374151',
+                                            display: 'block',
+                                            marginBottom: '6px',
+                                        }}
+                                    >
+                                        Jenis
+                                    </label>
                                     <select
                                         value={izinForm.status}
-                                        onChange={e => setIzinForm(f => ({ ...f, status: e.target.value }))}
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1.5px solid #e5e7eb', fontSize: '0.9rem', fontFamily: 'Sora, sans-serif', background: '#fff' }}
+                                        onChange={(e) => setIzinForm((f) => ({ ...f, status: e.target.value }))}
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 14px',
+                                            borderRadius: '10px',
+                                            border: '1.5px solid #e5e7eb',
+                                            fontSize: '0.9rem',
+                                            fontFamily: 'Sora, sans-serif',
+                                            background: '#fff',
+                                        }}
                                     >
                                         <option value="izin">Izin</option>
                                         <option value="sakit">Sakit</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#374151', display: 'block', marginBottom: '6px' }}>Keterangan</label>
+                                    <label
+                                        style={{
+                                            fontSize: '0.82rem',
+                                            fontWeight: 600,
+                                            color: '#374151',
+                                            display: 'block',
+                                            marginBottom: '6px',
+                                        }}
+                                    >
+                                        Keterangan
+                                    </label>
                                     <textarea
                                         value={izinForm.keterangan}
-                                        onChange={e => setIzinForm(f => ({ ...f, keterangan: e.target.value }))}
+                                        onChange={(e) => setIzinForm((f) => ({ ...f, keterangan: e.target.value }))}
                                         rows={3}
                                         placeholder="Alasan izin..."
-                                        style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1.5px solid #e5e7eb', fontSize: '0.9rem', fontFamily: 'Sora, sans-serif', resize: 'none' }}
+                                        style={{
+                                            width: '100%',
+                                            padding: '10px 14px',
+                                            borderRadius: '10px',
+                                            border: '1.5px solid #e5e7eb',
+                                            fontSize: '0.9rem',
+                                            fontFamily: 'Sora, sans-serif',
+                                            resize: 'none',
+                                        }}
                                     />
                                 </div>
                                 <button
                                     className="scan-btn"
                                     onClick={submitIzin}
                                     disabled={!izinForm.tanggal || !izinForm.keterangan}
-                                    style={{ opacity: (!izinForm.tanggal || !izinForm.keterangan) ? 0.5 : 1 }}
+                                    style={{ opacity: !izinForm.tanggal || !izinForm.keterangan ? 0.5 : 1 }}
                                 >
                                     Kirim Pengajuan
                                 </button>
@@ -713,7 +961,6 @@ export default function KaryawanAbsensiScan() {
                         </div>
                     </div>
                 )}
-
             </div>
         </AppLayout>
     );

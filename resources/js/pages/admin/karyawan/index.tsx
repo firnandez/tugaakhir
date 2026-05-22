@@ -118,7 +118,7 @@ export default function KaryawanIndex() {
     const [jabatanId, setJabatanId] =
         useState(
             filters?.jabatan_id ||
-                'all',
+            'all',
         );
     const [
         deletingItem,
@@ -335,7 +335,7 @@ export default function KaryawanIndex() {
                                 {karyawan
                                     .data
                                     .length ===
-                                0 ? (
+                                    0 ? (
                                     <TableRow>
                                         <TableCell
                                             colSpan={
@@ -416,7 +416,7 @@ export default function KaryawanIndex() {
                                                     <Badge
                                                         variant={
                                                             item.status ===
-                                                            'aktif'
+                                                                'aktif'
                                                                 ? 'default'
                                                                 : 'secondary'
                                                         }
@@ -560,61 +560,61 @@ export default function KaryawanIndex() {
                     {/* Pagination */}
                     {karyawan.last_page >
                         1 && (
-                        <div className="mt-4 flex items-center justify-between">
-                            <p className="text-sm text-muted-foreground">
-                                Menampilkan{' '}
-                                {(karyawan.current_page -
-                                    1) *
-                                    karyawan.per_page +
-                                    1}
-                                –
-                                {Math.min(
-                                    karyawan.current_page *
+                            <div className="mt-4 flex items-center justify-between">
+                                <p className="text-sm text-muted-foreground">
+                                    Menampilkan{' '}
+                                    {(karyawan.current_page -
+                                        1) *
+                                        karyawan.per_page +
+                                        1}
+                                    –
+                                    {Math.min(
+                                        karyawan.current_page *
                                         karyawan.per_page,
-                                    karyawan.total,
-                                )}{' '}
-                                dari{' '}
-                                {
-                                    karyawan.total
-                                }
-                            </p>
-                            <div className="flex gap-2">
-                                {karyawan.links.map(
-                                    (
-                                        link,
-                                        i,
-                                    ) => (
-                                        <Button
-                                            key={
-                                                i
-                                            }
-                                            variant={
-                                                link.active
-                                                    ? 'default'
-                                                    : 'outline'
-                                            }
-                                            size="sm"
-                                            disabled={
-                                                !link.url
-                                            }
-                                            onClick={() =>
-                                                link.url &&
-                                                router.get(
-                                                    link.url,
-                                                )
-                                            }
-                                        >
-                                            <span
-                                                dangerouslySetInnerHTML={{
-                                                    __html: link.label,
-                                                }}
-                                            />
-                                        </Button>
-                                    ),
-                                )}
+                                        karyawan.total,
+                                    )}{' '}
+                                    dari{' '}
+                                    {
+                                        karyawan.total
+                                    }
+                                </p>
+                                <div className="flex gap-2">
+                                    {karyawan.links.map(
+                                        (
+                                            link,
+                                            i,
+                                        ) => (
+                                            <Button
+                                                key={
+                                                    i
+                                                }
+                                                variant={
+                                                    link.active
+                                                        ? 'default'
+                                                        : 'outline'
+                                                }
+                                                size="sm"
+                                                disabled={
+                                                    !link.url
+                                                }
+                                                onClick={() =>
+                                                    link.url &&
+                                                    router.get(
+                                                        link.url,
+                                                    )
+                                                }
+                                            >
+                                                <span
+                                                    dangerouslySetInnerHTML={{
+                                                        __html: link.label,
+                                                    }}
+                                                />
+                                            </Button>
+                                        ),
+                                    )}
+                                </div>
                             </div>
-                        </div>
-                    )}
+                        )}
                 </CardContent>
             </div>
         </AppLayout>
